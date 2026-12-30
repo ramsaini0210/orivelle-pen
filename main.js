@@ -1,0 +1,3 @@
+const h=document.querySelector('header');const s=()=>h.classList.toggle('solid',scrollY>30);addEventListener('scroll',s,{passive:true});s();
+document.getElementById('m').onclick=()=>h.classList.toggle('open');document.querySelectorAll('nav a').forEach(a=>a.onclick=()=>h.classList.remove('open'));
+if('IntersectionObserver' in window){const o=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');o.unobserve(x.target)}}),{threshold:.05});document.querySelectorAll('section:not(.hero) .w>*').forEach(x=>{x.classList.add('fade');o.observe(x)})}
